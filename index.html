@@ -6,12 +6,12 @@
     <title>Shih-Yi (Winnie) Hsiung, Ph.D. — Computational Biologist &amp; Glycoinformatics</title>
     <meta
       name="description"
-      content="Portfolio and Curriculum Vitae of Shih-Yi (Winnie) Hsiung, Ph.D. — Postdoctoral Fellow on The Human Glycome Atlas Project at Soka University, Tokyo. Computational biology, glycomics, biomedical NLP, and interactive web apps."
+      content="Portfolio, Curriculum Vitae, and Substack writing of Shih-Yi (Winnie) Hsiung, Ph.D. — Postdoctoral Fellow on The Human Glycome Atlas Project at Soka University, Tokyo. Computational biology, glycomics, biomedical NLP, and interactive web apps."
     />
     <meta property="og:title" content="Shih-Yi (Winnie) Hsiung, Ph.D. — Biomedical Informatics &amp; Web Apps" />
     <meta
       property="og:description"
-      content="Computational biologist specializing in glycomics, machine learning, biomedical NLP, and interactive science software."
+      content="Computational biologist specializing in glycomics, machine learning, biomedical NLP, essays on Substack, and interactive science software."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://winnie-hsiung.github.io/" />
@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- 3-Zone Top Bar Contract: Brand | 4 Nav Links | 1 Primary CTA -->
+    <!-- 3-Zone Top Bar Contract: Brand | 5 Nav Links | 1 Primary CTA -->
     <header class="site-header">
       <div class="container header-inner">
         <a href="#top" class="brand-wordmark">Winnie Hsiung</a>
@@ -34,6 +34,7 @@
         <nav class="main-nav" aria-label="Primary navigation">
           <a href="#work" class="nav-link">Selected Work</a>
           <a href="#publications" class="nav-link">Publications</a>
+          <a href="#writing" class="nav-link">Writing</a>
           <a href="#cv" class="nav-link">CV</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
@@ -68,8 +69,12 @@
         <div class="mobile-drawer-links">
           <a href="#work">Selected Work</a>
           <a href="#publications">Publications</a>
+          <a href="#writing">Writing (Substack)</a>
           <a href="#cv">Curriculum Vitae</a>
           <a href="#contact">Contact</a>
+          <a href="https://substack.com/@shihyiwinniehsiung" target="_blank" rel="noopener noreferrer">
+            Substack (@shihyiwinniehsiung) ↗
+          </a>
           <a href="./CV_Shih-Yi_Hsiung.pdf" download>Download CV (PDF)</a>
         </div>
       </nav>
@@ -100,6 +105,17 @@
                 <a href="#work" class="btn-primary">Explore Selected Work</a>
                 <a href="./CV_Shih-Yi_Hsiung.pdf" download class="btn-secondary">
                   Download CV (PDF)
+                </a>
+                <a
+                  href="https://substack.com/@shihyiwinniehsiung"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  <svg class="substack-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path>
+                  </svg>
+                  Substack ↗
                 </a>
                 <a
                   href="https://github.com/Winnie-Hsiung"
@@ -362,6 +378,52 @@
           </div>
 
           <div class="pub-list" id="pub-list"></div>
+
+          <!-- Integrated Substack Writing & Essays Callout Band -->
+          <div id="writing" class="substack-band">
+            <div class="substack-copy">
+              <div class="substack-meta">
+                <span class="substack-brand">
+                  <svg class="substack-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path>
+                  </svg>
+                  Substack Newsletter
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="mono">@shihyiwinniehsiung</span>
+                <span aria-hidden="true">·</span>
+                <span>Essays &amp; Field Notes</span>
+              </div>
+              <h3 class="substack-title">Writing &amp; Research Reflections on Substack</h3>
+              <p class="substack-desc">
+                Alongside peer-reviewed manuscripts, I publish essays, commentary, and research
+                notes on Substack covering computational biology, glycomics, open science tools,
+                and academic life across Tokyo, Taipei, and California.
+              </p>
+            </div>
+
+            <div class="substack-actions">
+              <a
+                href="https://substack.com/@shihyiwinniehsiung"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path>
+                </svg>
+                Read on Substack ↗
+              </a>
+              <button
+                type="button"
+                id="copy-substack-btn"
+                class="btn-secondary"
+                data-copy-url="https://substack.com/@shihyiwinniehsiung"
+              >
+                Copy Link
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -575,12 +637,24 @@
               <h2>Let&apos;s collaborate on biomedical informatics, glycomics, or scientific software.</h2>
               <p>
                 Reach out via academic email (<strong>hsiung@soka.ac.jp</strong> or
-                <strong>shsiung@berkeley.edu</strong>) or connect on LinkedIn and GitHub.
+                <strong>shsiung@berkeley.edu</strong>), follow my essays on Substack, or connect on
+                LinkedIn and GitHub.
               </p>
             </div>
 
             <div class="contact-links">
               <a href="mailto:hsiung@soka.ac.jp" class="btn-light">Email hsiung@soka.ac.jp</a>
+              <a
+                href="https://substack.com/@shihyiwinniehsiung"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost-dark"
+              >
+                <svg class="substack-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path>
+                </svg>
+                Substack ↗
+              </a>
               <a
                 href="https://linkedin.com/in/shihyi-hsiung-winnie"
                 target="_blank"
@@ -617,6 +691,7 @@
         <div>© <span id="footer-year">2026</span> Shih-Yi (Winnie) Hsiung, Ph.D. · Soka University, Tokyo</div>
         <div class="footer-links">
           <a href="./CV_Shih-Yi_Hsiung.pdf" download>CV (PDF)</a>
+          <a href="https://substack.com/@shihyiwinniehsiung" target="_blank" rel="noopener noreferrer">Substack</a>
           <a href="https://winnie-hsiung.github.io/Pharmacy-pill-id-game/" target="_blank" rel="noopener noreferrer">RxBench</a>
           <a href="https://winnie-hsiung.github.io/Phd-postdoc-board/" target="_blank" rel="noopener noreferrer">PhD–Postdoc Board</a>
           <a href="https://github.com/Winnie-Hsiung" target="_blank" rel="noopener noreferrer">GitHub</a>

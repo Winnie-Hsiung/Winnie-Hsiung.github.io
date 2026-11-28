@@ -10,6 +10,7 @@
   --accent: #0d7a6f;
   --accent-hover: #095e55;
   --accent-soft: #e7f3f1;
+  --substack: #ff6719;
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
@@ -82,6 +83,11 @@ button:focus-visible {
   max-width: 1180px;
   margin-inline: auto;
   padding-inline: 24px;
+}
+
+.substack-icon {
+  color: var(--substack);
+  flex-shrink: 0;
 }
 
 /* =========================================================
@@ -828,6 +834,74 @@ button:focus-visible {
 }
 
 /* =========================================================
+   Substack Writing & Essays Callout Band
+   ========================================================= */
+.substack-band {
+  margin-top: 40px;
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  scroll-margin-top: 88px;
+}
+
+.substack-copy {
+  max-width: 60ch;
+}
+
+.substack-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.substack-meta .mono {
+  font-family: var(--font-mono);
+}
+
+.substack-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.substack-title {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.substack-desc {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.substack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
    Curriculum Vitae (Timeline, Education, Skills, Honors)
    ========================================================= */
 .cv-section {
@@ -1326,6 +1400,10 @@ button:focus-visible {
   .project-card.is-featured .card-body,
   .card-body {
     padding: 20px;
+  }
+
+  .substack-band {
+    padding: 22px 20px;
   }
 
   .contact-card {

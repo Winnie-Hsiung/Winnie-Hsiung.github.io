@@ -674,6 +674,23 @@ modalEl.addEventListener('click', (e) => {
   if (e.target === modalEl) closeProjectModal();
 });
 
+// Copy Substack URL button
+const copySubstackBtn = document.getElementById('copy-substack-btn');
+if (copySubstackBtn) {
+  copySubstackBtn.addEventListener('click', async () => {
+    const url = copySubstackBtn.getAttribute('data-copy-url') || 'https://substack.com/@shihyiwinniehsiung';
+    try {
+      await navigator.clipboard.writeText(url);
+      copySubstackBtn.textContent = 'URL Copied';
+      window.setTimeout(() => {
+        copySubstackBtn.textContent = 'Copy Link';
+      }, 2000);
+    } catch {
+      copySubstackBtn.textContent = 'Copy Link';
+    }
+  });
+}
+
 // Mobile navigation drawer
 const mobileToggle = document.getElementById('mobile-menu-toggle');
 const mobileDrawer = document.getElementById('mobile-drawer');

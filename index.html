@@ -6,7 +6,7 @@
     <title>Shih-Yi (Winnie) Hsiung, Ph.D. — Computational Biologist &amp; Glycoinformatics</title>
     <meta
       name="description"
-      content="Portfolio, Curriculum Vitae, and Substack essays of Shih-Yi (Winnie) Hsiung, Ph.D. — Postdoctoral Fellow on The Human Glycome Atlas Project at Soka University, Tokyo."
+      content="Portfolio, Curriculum Vitae, and Substack writing of Shih-Yi (Winnie) Hsiung, Ph.D. — Postdoctoral Fellow on The Human Glycome Atlas Project at Soka University, Tokyo. Computational biology, glycomics, biomedical NLP, and interactive web apps."
     />
     <meta property="og:title" content="Shih-Yi (Winnie) Hsiung, Ph.D. — Biomedical Informatics &amp; Web Apps" />
     <meta
@@ -16,16 +16,819 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://winnie-hsiung.github.io/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="/assets/aistudio/favicon_f5e2e432.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body class="bg-[#f6f8f7] text-[#101c1a] antialiased selection:bg-[#e7f3f1] selection:text-[#0d7a6f]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <!-- 3-Zone Top Bar Contract: Brand | 5 Nav Links | 1 Primary CTA -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">Winnie Hsiung</a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#work" class="nav-link">Selected Work</a>
+          <a href="#publications" class="nav-link">Publications</a>
+          <a href="#writing" class="nav-link">Writing</a>
+          <a href="#cv" class="nav-link">CV</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://winnie-hsiung.github.io/Pharmacy-pill-id-game/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            Play RxBench
+          </a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+        <div class="mobile-drawer-links">
+          <a href="#work">Selected Work</a>
+          <a href="#publications">Publications</a>
+          <a href="#writing">Writing (Substack)</a>
+          <a href="#cv">Curriculum Vitae</a>
+          <a href="#contact">Contact</a>
+          <a href="https://substack.com/@shihyiwinniehsiung" target="_blank" rel="noopener noreferrer">
+            Substack (@shihyiwinniehsiung) ↗
+          </a>
+          <a href="./CV_Shih-Yi_Hsiung.pdf" download>Download CV (PDF)</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Split-Screen Editorial Hero -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div>
+                <div class="hero-kicker">
+                  <span>Ph.D. in Pharmacy</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Postdoctoral Fellow, Soka University (Tokyo)</span>
+                </div>
+                <h1 class="hero-title">Shih-Yi (Winnie) Hsiung</h1>
+                <p class="hero-lead">
+                  Computational biologist applying machine learning, glycoinformatics, and
+                  multi-omics data integration on the Human Glycome Atlas Project—combining wet-lab
+                  polysaccharide profiling with open-source biomedical NLP tools and interactive
+                  web applications.
+                </p>
+              </div>
+
+              <div class="hero-actions">
+                <a href="#work" class="btn-primary">Explore Selected Work</a>
+                <a href="./CV_Shih-Yi_Hsiung.pdf" download class="btn-secondary">
+                  Download CV (PDF)
+                </a>
+                <a
+                  href="https://substack.com/@shihyiwinniehsiung"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  <svg class="substack-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path>
+                  </svg>
+                  Substack ↗
+                </a>
+                <a
+                  href="https://github.com/Winnie-Hsiung"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            <figure class="hero-media" style="margin: 0">
+              <img
+                src="./images/hero-glycan-studio.jpg"
+                alt="Translucent geometric hexagonal molecular sculpture beside clinical glassware on pale stone"
+                referrerpolicy="no-referrer"
+              />
+              <figcaption class="hero-caption">
+                The Human Glycome Atlas Project · Computational Glycoscience &amp; Biomedical AI
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Full-Width 4-Column Quantitative Proof Strip Below Split -->
+          <div class="proof-strip" aria-label="Research and software highlights">
+            <div class="proof-cell">
+              <div class="proof-value">6</div>
+              <div class="proof-label">Published &amp; Accepted Works</div>
+              <div class="proof-detail">Glycobiology · Carbohydrate Polymers · Planta · CRC Press</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-value">&gt;0.9</div>
+              <div class="proof-label">Ph.D. Tissue Classification AUC</div>
+              <div class="proof-detail">AI-assisted polysaccharide structural profiling</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-value">500</div>
+              <div class="proof-label">NIH Medications in RxBench</div>
+              <div class="proof-detail">56 drug classes · live browser &amp; PWA app</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-value">4</div>
+              <div class="proof-label">Research Institutions</div>
+              <div class="proof-detail">Soka Univ · TMU · Academia Sinica · UC Berkeley</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01. Selected Work & Interactive Filterable Showcase -->
+      <section id="work" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">01. Software &amp; Research Tools</div>
+              <h2 class="section-title">Selected Work</h2>
+              <p class="section-subtitle">
+                Interactive applications built for pharmacy students and researchers alongside
+                open-source glycoinformatics and biomedical NLP pipelines.
+              </p>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter projects by track">
+              <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">
+                All Work
+              </button>
+              <button type="button" class="filter-tab" data-filter="apps" role="tab" aria-selected="false">
+                Interactive Apps
+              </button>
+              <button type="button" class="filter-tab" data-filter="nlp" role="tab" aria-selected="false">
+                Glycoinformatics &amp; NLP
+              </button>
+              <button type="button" class="filter-tab" data-filter="pipelines" role="tab" aria-selected="false">
+                Bio-Data Pipelines
+              </button>
+            </div>
+          </div>
+
+          <!-- Featured Visual Bento Showcase -->
+          <div class="bento-grid" id="featured-grid">
+            <article class="project-card is-featured" data-category="apps" data-project-id="rxbench">
+              <div class="card-media">
+                <img
+                  src="./images/rxbench-editorial.jpg"
+                  alt="Overhead view of a stainless steel pharmacy dispensing tray, optical magnifying loupe, and amber apothecary vial"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="card-body">
+                <div>
+                  <div class="card-meta">
+                    <span>Interactive Web App &amp; PWA</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Pharmacy Education</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="mono">2026</span>
+                  </div>
+                  <h3 class="card-title">RxBench — Pharmacy Pill ID &amp; Study Game</h3>
+                  <p class="card-summary">
+                    An adaptive pharmacy exam trainer built around 500 real U.S. National Library
+                    of Medicine pill macro photographs across 56 drug classes, featuring a 2.1×
+                    inspection loupe and error-weighted spaced repetition.
+                  </p>
+                  <ul class="card-highlights">
+                    <li>Two-stage clinical recall: identify medication name, then verify clinical function</li>
+                    <li>Performance dashboard tracking lifetime accuracy across all 56 drug classes</li>
+                    <li>Installable offline-capable Progressive Web App for iPhone, Android, and desktop</li>
+                  </ul>
+                </div>
+
+                <div class="card-footer">
+                  <a
+                    href="https://winnie-hsiung.github.io/Pharmacy-pill-id-game/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary"
+                  >
+                    Play Live App ↗
+                  </a>
+                  <button type="button" class="card-action-btn" data-open-modal="rxbench">
+                    Project Details
+                  </button>
+                  <a
+                    href="https://github.com/Winnie-Hsiung/Pharmacy-pill-id-game"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-action-muted"
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="apps nlp" data-project-id="glycovir-app">
+              <div class="card-media">
+                <img
+                  src="./images/glycovir-editorial.jpg"
+                  alt="Scientific drafting illustration of polysaccharide branching rings and viral icosahedral geometry"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="card-body">
+                <div>
+                  <div class="card-meta">
+                    <span>Web App &amp; PWA · Glycoinformatics</span>
+                    <span aria-hidden="true">·</span>
+                    <span>PubMed &amp; PMC</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="mono">2026</span>
+                  </div>
+                  <h3 class="card-title">glycovir-app</h3>
+                  <p class="card-summary">
+                    Glycan structure annotation from literature. Combined with keyword search on
+                    PubMed and PMC.
+                  </p>
+                </div>
+
+                <div class="card-footer">
+                  <a
+                    href="https://winnie-hsiung.github.io/glycovir-app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-action-btn"
+                  >
+                    Launch Web App &amp; PWA →
+                  </a>
+                  <button type="button" class="card-action-muted" data-open-modal="glycovir-app">
+                    Project Details
+                  </button>
+                  <a
+                    href="https://github.com/Winnie-Hsiung/glycovir-app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-action-muted"
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="apps" data-project-id="phd-board">
+              <div class="card-media">
+                <img
+                  src="./images/phd-board-editorial.jpg"
+                  alt="Sunlit modern university research desk in Japan with bound scientific monographs and notebook"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="card-body">
+                <div>
+                  <div class="card-meta">
+                    <span>Community Web App</span>
+                    <span aria-hidden="true">·</span>
+                    <span>JavaScript</span>
+                    <span aria-hidden="true">·</span>
+                    <span class="mono">2026</span>
+                  </div>
+                  <h3 class="card-title">PhD &amp; Postdoc Board</h3>
+                  <p class="card-summary">
+                    A dedicated web space for discovering and sharing academic PhD and postdoctoral
+                    research openings across life sciences and computational fields.
+                  </p>
+                </div>
+
+                <div class="card-footer">
+                  <a
+                    href="https://winnie-hsiung.github.io/Phd-postdoc-board/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-action-btn"
+                  >
+                    Visit Live Board ↗
+                  </a>
+                  <button type="button" class="card-action-muted" data-open-modal="phd-board">
+                    Project Details
+                  </button>
+                  <a
+                    href="https://github.com/Winnie-Hsiung/Phd-postdoc-board"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-action-muted"
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Complete Open-Source Repository Index -->
+          <div id="index" class="repo-index-wrap">
+            <div class="index-subheading">
+              <h3>Complete Open-Source Code Index</h3>
+              <span class="index-count" id="repo-count">10 repositories</span>
+            </div>
+            <div class="repo-list" id="repo-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Selected Articles & Publications -->
+      <section id="publications" class="section publications-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">02. Publications &amp; Speaking</div>
+              <h2 class="section-title">Selected Articles</h2>
+              <p class="section-subtitle">
+                Peer-reviewed journal articles, book chapters, preprints, and conference talks
+                spanning computational glycoscience, machine learning, and palynology.
+              </p>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter publications">
+              <button type="button" class="filter-tab pub-tab is-active" data-pub-filter="published" role="tab" aria-selected="true">
+                Published &amp; Accepted (6)
+              </button>
+              <button type="button" class="filter-tab pub-tab" data-pub-filter="talks" role="tab" aria-selected="false">
+                Talks, Posters &amp; In Prep (13)
+              </button>
+              <button type="button" class="filter-tab pub-tab" data-pub-filter="all" role="tab" aria-selected="false">
+                All (19)
+              </button>
+            </div>
+          </div>
+
+          <div class="pub-list" id="pub-list"></div>
+
+          <!-- Integrated Substack Writing & Essays Callout Band -->
+          <div id="writing" class="substack-band">
+            <div class="substack-top">
+              <div class="substack-copy">
+                <div class="substack-meta">
+                  <span class="substack-brand">
+                    <svg class="substack-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path>
+                    </svg>
+                    Substack Newsletter
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span class="mono">@shihyiwinniehsiung</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Essays &amp; Field Notes</span>
+                </div>
+                <h3 class="substack-title">Writing &amp; Research Reflections on Substack</h3>
+                <p class="substack-desc">
+                  Alongside peer-reviewed manuscripts, I publish essays, commentary, and research
+                  notes on Substack covering computational biology, glycomics, open science tools,
+                  and academic life across Tokyo, Taipei, and California.
+                </p>
+              </div>
+
+              <div class="substack-actions">
+                <a
+                  href="https://substack.com/@shihyiwinniehsiung"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path>
+                  </svg>
+                  Read on Substack ↗
+                </a>
+                <button
+                  type="button"
+                  id="copy-substack-btn"
+                  class="btn-secondary"
+                  data-copy-url="https://substack.com/@shihyiwinniehsiung"
+                >
+                  Copy Link
+                </button>
+              </div>
+            </div>
+
+            <!-- Newsletter Email Signup Form (paste your Formspree URL in data-formspree-endpoint to go live) -->
+            <div class="substack-newsletter">
+              <form
+                id="newsletter-form"
+                class="newsletter-form"
+                data-formspree-endpoint=""
+                novalidate
+              >
+                <div class="newsletter-copy">
+                  <div class="newsletter-label">Get new essays by email</div>
+                  <p class="newsletter-hint">
+                    Occasional dispatches on glycoinformatics, biomedical AI, and open tools. No spam.
+                  </p>
+                </div>
+
+                <div class="newsletter-controls">
+                  <label for="newsletter-email" class="sr-only">Email address</label>
+                  <input
+                    id="newsletter-email"
+                    name="email"
+                    type="email"
+                    class="newsletter-input"
+                    placeholder="you@university.edu"
+                    autocomplete="email"
+                    required
+                  />
+                  <button type="submit" id="newsletter-submit" class="btn-ink">
+                    Subscribe
+                  </button>
+                </div>
+              </form>
+
+              <div id="newsletter-success" class="newsletter-success" role="status" hidden>
+                <div class="newsletter-success-text">
+                  <strong id="newsletter-success-email"></strong>
+                  <span aria-hidden="true">·</span>
+                  <span id="newsletter-success-msg"></span>
+                </div>
+                <button type="button" id="newsletter-reset" class="card-action-btn">
+                  Add another email
+                </button>
+              </div>
+
+              <p id="newsletter-error" class="newsletter-error" role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Curriculum Vitae -->
+      <section id="cv" class="section cv-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">03. Curriculum Vitae</div>
+              <h2 class="section-title">Experience, Education &amp; Skills</h2>
+              <p class="section-subtitle">
+                Interdisciplinary training spanning computational biology, pharmacy, integrative
+                biology, and earth sciences across Japan, Taiwan, and the United States.
+              </p>
+            </div>
+
+            <a href="./CV_Shih-Yi_Hsiung.pdf" download class="btn-primary">
+              Download Full CV (PDF)
+            </a>
+          </div>
+
+          <div class="cv-grid">
+            <!-- Left Column: Research Experience & Education -->
+            <div>
+              <div class="cv-block">
+                <h3 class="cv-block-title">Research Experience</h3>
+                <div class="timeline-list">
+                  <div class="timeline-item">
+                    <div class="timeline-top">
+                      <h4 class="timeline-role">Postdoctoral Fellow — The Human Glycome Atlas Project (HGA)</h4>
+                      <span class="timeline-date">Oct 2024 – Present</span>
+                    </div>
+                    <div class="timeline-org">Soka University · Tokyo, Japan</div>
+                    <ul class="timeline-bullets">
+                      <li>Developing computational pipelines for human glycome data integration and analysis.</li>
+                      <li>Implementing database frameworks correlating human glycan structures with genomic data.</li>
+                      <li>Applying machine learning models to identify glycomic patterns across human tissues.</li>
+                    </ul>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-top">
+                      <h4 class="timeline-role">Research Assistant — Polysaccharides in Taiwanese Medicinal Plants</h4>
+                      <span class="timeline-date">Feb 2021 – Jul 2024</span>
+                    </div>
+                    <div class="timeline-org">Taipei Medical University · Taipei, Taiwan</div>
+                    <p class="timeline-desc">
+                      Extracted and structurally profiled cell-wall polysaccharides from medicinal
+                      plants using HPLC, HPAEC-PAD, MALDI-TOF MS, and machine learning classifiers.
+                    </p>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-top">
+                      <h4 class="timeline-role">Research Assistant — Liquid-Liquid Phase Separation (LLPS)</h4>
+                      <span class="timeline-date">Feb 2020 – Dec 2020</span>
+                    </div>
+                    <div class="timeline-org">Institute of Biomedical Sciences, Academia Sinica · Taipei, Taiwan</div>
+                    <p class="timeline-desc">
+                      Conducted bacterial transformation, recombinant protein expression, and
+                      purification workflows supporting LLPS biophysical experiments.
+                    </p>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-top">
+                      <h4 class="timeline-role">Graduate Student Researcher &amp; Instructor</h4>
+                      <span class="timeline-date">Aug 2011 – Aug 2017</span>
+                    </div>
+                    <div class="timeline-org">University of California, Berkeley &amp; UCMP · Visiting Scholar, Univ. of Exeter (2014)</div>
+                    <ul class="timeline-bullets">
+                      <li>Established Late Pleistocene pollen records across 120 Clear Lake sediment cores (385 UCMP samples).</li>
+                      <li>Created a California native pollen reference atlas for 80 species (University &amp; Jepson Herbaria) and analyzed 23 <em>Quercus</em> species via SEM.</li>
+                      <li>Digitized 950 California honeybee specimens (Essig Museum) and taught Biology 1B lab &amp; discussion sections (2014–2017).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cv-block">
+                <h3 class="cv-block-title">Education</h3>
+                <div class="timeline-list">
+                  <div class="timeline-item">
+                    <div class="timeline-top">
+                      <h4 class="timeline-role">Ph.D. in Pharmacy</h4>
+                      <span class="timeline-date">Jul 2024</span>
+                    </div>
+                    <div class="timeline-org">Taipei Medical University · Taipei, Taiwan</div>
+                    <p class="timeline-desc">
+                      Thesis: <em>AI-Assisted Structural Profiling of Polysaccharides for Plant Phylogeny and Tissue-Specific Identification</em> — built novel structural pattern-recognition algorithms achieving &gt;0.9 AUC in tissue classification.
+                    </p>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-top">
+                      <h4 class="timeline-role">M.A. in Integrative Biology</h4>
+                      <span class="timeline-date">Aug 2017</span>
+                    </div>
+                    <div class="timeline-org">University of California, Berkeley · California, USA</div>
+                    <p class="timeline-desc">
+                      Research: Late Pleistocene pollen signals in Clear Lake, California and morphological studies of California oak pollen.
+                    </p>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-top">
+                      <h4 class="timeline-role">M.S. in Geology and Geophysics</h4>
+                      <span class="timeline-date">Aug 2011</span>
+                    </div>
+                    <div class="timeline-org">Texas A&amp;M University · College Station, Texas, USA</div>
+                    <p class="timeline-desc">
+                      Thesis: <em>Mid-Cretaceous palynoflora from central Mid-Pacific Ocean</em>.
+                    </p>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-top">
+                      <h4 class="timeline-role">B.S. in Earth Science (Minor in Life Science)</h4>
+                      <span class="timeline-date">Jun 2005</span>
+                    </div>
+                    <div class="timeline-org">National Taiwan Normal University · Taipei, Taiwan</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Skills, Research Interests & Grants/Honors -->
+            <aside class="toolkit-panel" aria-label="Technical skills, interests, and awards">
+              <div class="cv-block">
+                <h3 class="cv-block-title">Technical Skills</h3>
+
+                <div class="toolkit-group">
+                  <div class="toolkit-heading">Programming &amp; Data Analysis</div>
+                  <p class="toolkit-items">
+                    R · Python · SQL · Machine Learning · Deep Learning · Statistical Modeling ·
+                    JavaScript / React · Progressive Web Apps
+                  </p>
+                </div>
+
+                <div class="toolkit-group">
+                  <div class="toolkit-heading">Bioinformatics &amp; Glycomics</div>
+                  <p class="toolkit-items">
+                    Genomic Analysis · Structural Profiling · Sequence Analysis · Multi-Omics Data
+                    Integration · Biomedical NER · PubAnnotation · NCBI · KEGG · UniProt · dbCAN ·
+                    GlyCosmos
+                  </p>
+                </div>
+
+                <div class="toolkit-group">
+                  <div class="toolkit-heading">Laboratory Techniques</div>
+                  <p class="toolkit-items">
+                    Polysaccharide Profiling · HPLC · HPAEC-PAD · MALDI-TOF MS · Protein
+                    Purification · Scanning Electron Microscopy (SEM)
+                  </p>
+                </div>
+
+                <div class="toolkit-group">
+                  <div class="toolkit-heading">Visualization &amp; Design</div>
+                  <p class="toolkit-items">
+                    Data Visualization · Tilia · Adobe Photoshop · Scientific UI Design
+                  </p>
+                </div>
+              </div>
+
+              <div class="cv-block">
+                <h3 class="cv-block-title">Research Interests</h3>
+                <ul class="timeline-bullets">
+                  <li>AI &amp; machine learning applications in healthcare and biomedical sciences</li>
+                  <li>Computational analysis of glycan structures, polysaccharides, and sequences</li>
+                  <li>Integrative multi-omics data modeling and biological pattern recognition</li>
+                  <li>Computational approaches to understanding disease mechanisms</li>
+                </ul>
+              </div>
+
+              <div class="cv-block">
+                <h3 class="cv-block-title">Peer Review &amp; Service</h3>
+                <ul class="honors-list">
+                  <li>
+                    <span class="honors-year">2026</span>
+                    <span>
+                      <strong>ICML 2026 Workshop</strong>
+                      <span aria-hidden="true"> · </span>
+                      Reviewer
+                    </span>
+                  </li>
+                  <li>
+                    <span class="honors-year">Journal</span>
+                    <span>
+                      <strong>Journal of Ethnopharmacology</strong>
+                      <span aria-hidden="true"> · </span>
+                      Peer Reviewer
+                    </span>
+                  </li>
+                  <li>
+                    <span class="honors-year">Journal</span>
+                    <span>
+                      <a
+                        href="https://emerginginvestigators.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="cv-inline-link"
+                      >
+                        Journal of Emerging Investigators ↗
+                      </a>
+                      <span aria-hidden="true"> · </span>
+                      Peer Reviewer
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="cv-block">
+                <h3 class="cv-block-title">Selected Grants &amp; Honors</h3>
+                <ul class="honors-list">
+                  <li>
+                    <span class="honors-year">2015</span>
+                    <span>UCMP Graduate Student Research Grant — Clear Lake surface sample study</span>
+                  </li>
+                  <li>
+                    <span class="honors-year">2012–2014</span>
+                    <span>Lawrence R. Heckard Endowment Fund, Jepson Herbarium — California plant &amp; pollen collection</span>
+                  </li>
+                  <li>
+                    <span class="honors-year">2012–2014</span>
+                    <span>UCMP &amp; Integrative Biology Summer Graduate Student Research Awards (5× recipient)</span>
+                  </li>
+                  <li>
+                    <span class="honors-year">2012</span>
+                    <span>UC Berkeley Graduate Division Non-Resident Tuition (NRST) Award</span>
+                  </li>
+                  <li>
+                    <span class="honors-year">2006</span>
+                    <span>Award of Excellence, Ministry of Education &amp; Taipei City Bureau of Education Teaching Materials Competitions · Certified Teacher (Taiwan, ROC)</span>
+                  </li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collaboration & Contact Band -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="contact-card">
+            <div>
+              <div class="contact-kicker">Open to Research Collaboration</div>
+              <h2>Let&apos;s collaborate on biomedical informatics, glycomics, or scientific software.</h2>
+              <p>
+                Reach out via academic email (<strong>hsiung@soka.ac.jp</strong> or
+                <strong>shsiung@berkeley.edu</strong>), follow my essays on Substack, or connect on
+                LinkedIn and GitHub.
+              </p>
+            </div>
+
+            <div class="contact-links">
+              <a href="mailto:hsiung@soka.ac.jp" class="btn-light">Email hsiung@soka.ac.jp</a>
+              <a
+                href="https://substack.com/@shihyiwinniehsiung"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost-dark"
+              >
+                <svg class="substack-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"></path>
+                </svg>
+                Substack ↗
+              </a>
+              <a
+                href="https://linkedin.com/in/shihyi-hsiung-winnie"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost-dark"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://github.com/Winnie-Hsiung"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost-dark"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://twitter.com/anaslaaa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost-dark"
+              >
+                X / @anaslaaa ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Editorial Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© <span id="footer-year">2026</span> Shih-Yi (Winnie) Hsiung, Ph.D. · Soka University, Tokyo</div>
+        <div class="footer-links">
+          <a href="./CV_Shih-Yi_Hsiung.pdf" download>CV (PDF)</a>
+          <a href="https://substack.com/@shihyiwinniehsiung" target="_blank" rel="noopener noreferrer">Substack</a>
+          <a href="https://winnie-hsiung.github.io/Pharmacy-pill-id-game/" target="_blank" rel="noopener noreferrer">RxBench</a>
+          <a href="https://winnie-hsiung.github.io/glycovir-app/" target="_blank" rel="noopener noreferrer">glycovir-app</a>
+          <a href="https://winnie-hsiung.github.io/Phd-postdoc-board/" target="_blank" rel="noopener noreferrer">PhD–Postdoc Board</a>
+          <a href="https://github.com/Winnie-Hsiung" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/shihyi-hsiung-winnie" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Detail Lightbox Modal -->
+    <div
+      id="project-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-media" id="modal-media">
+          <img id="modal-img" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <div class="modal-content">
+          <div class="modal-top">
+            <div>
+              <div class="card-meta" id="modal-meta"></div>
+              <h3 class="modal-title" id="modal-title"></h3>
+            </div>
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <p class="modal-desc" id="modal-desc"></p>
+          <ul class="modal-details" id="modal-details"></ul>
+
+          <div class="modal-actions" id="modal-actions"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

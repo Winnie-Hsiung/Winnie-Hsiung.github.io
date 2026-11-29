@@ -45,6 +45,30 @@ const PROJECTS = [
     repoUrl: 'https://github.com/Winnie-Hsiung/Phd-postdoc-board',
   },
   {
+    id: 'glycovir-app',
+    name: 'glycovir-app',
+    repoName: 'glycovir-app',
+    category: 'apps',
+    categories: ['apps', 'nlp'],
+    categoryLabel: 'Web App & PWA · Glycoinformatics',
+    language: 'Web App & PWA',
+    year: '2026',
+    image: './images/glycovir-editorial.jpg',
+    imageAlt: 'Scientific drafting illustration of polysaccharide branching rings and viral icosahedral geometry',
+    shortDesc: 'Glycan structure annotation from literature. Combined with keyword search on PubMed and PMC.',
+    longDesc:
+      'An interactive Web App & Progressive Web App for glycan structure annotation directly from biomedical literature, combined with unified keyword search across PubMed and PubMed Central (PMC) to accelerate glycoscience curation and discovery.',
+    highlights: [
+      'Glycan structure annotation directly from biomedical literature',
+      'Combined keyword search across PubMed and PubMed Central (PMC)',
+      'Installable Web App & Progressive Web App (PWA) for browser and mobile workflows',
+      'Pairs with the GlycoVir-NER text-mining ecosystem on GitHub',
+    ],
+    liveUrl: 'https://winnie-hsiung.github.io/glycovir-app/',
+    liveLabel: 'Launch Web App & PWA →',
+    repoUrl: 'https://github.com/Winnie-Hsiung/glycovir-app',
+  },
+  {
     id: 'glycovir-ner',
     name: 'GlycoVir-NER',
     repoName: 'glycovir-ner',
@@ -52,8 +76,8 @@ const PROJECTS = [
     categoryLabel: 'Biomedical NLP',
     language: 'Python',
     year: '2026',
-    image: './images/glycovir-editorial.jpg',
-    imageAlt: 'Scientific drafting illustration of polysaccharide branching rings and viral icosahedral geometry',
+    image: null,
+    imageAlt: '',
     shortDesc: 'Named Entity Recognition model for glycan/polysaccharide and virus annotation on PubMed abstracts.',
     longDesc:
       'A specialized biomedical text-mining model engineered to recognize glycan, polysaccharide, and viral mentions within PubMed scientific literature, supporting downstream knowledge-graph extraction and glycoscience database curation.',
@@ -325,6 +349,56 @@ const PUBLICATIONS = [
   },
   {
     group: 'talks',
+    year: '2026',
+    type: 'Conference Poster',
+    venue: '11th Charles Warren Workshop · Oxford, UK',
+    title: 'Poster Presentation — 11th Charles Warren Workshop',
+    authors: [{ me: 'Hsiung, S. Y.' }],
+    url: null,
+    urlLabel: null,
+  },
+  {
+    group: 'talks',
+    year: '2026',
+    type: 'Conference Poster',
+    venue: 'Biocontrol Conference 2026',
+    title: 'Poster Presentation — Biocontrol Conference 2026',
+    authors: [{ me: 'Hsiung, S. Y.' }],
+    url: null,
+    urlLabel: null,
+  },
+  {
+    group: 'talks',
+    year: '2026',
+    type: 'Conference Poster',
+    venue: 'CGS 2026 · Canadian Glycomics Symposium (Canadian Glycobiology)',
+    title: 'Poster Presentation — CGS 2026 (Canadian Glycobiology)',
+    authors: [{ me: 'Hsiung, S. Y.' }],
+    url: null,
+    urlLabel: null,
+  },
+  {
+    group: 'talks',
+    year: '2025',
+    type: 'Conference Poster',
+    venue: 'SFG 2025 · Society for Glycobiology Annual Meeting · San Diego, CA, USA',
+    title: 'Poster Presentation — SFG 2025',
+    authors: [{ me: 'Hsiung, S. Y.' }],
+    url: null,
+    urlLabel: null,
+  },
+  {
+    group: 'talks',
+    year: '2023',
+    type: 'Conference Poster',
+    venue: 'Glyco26 · 26th International Symposium on Glycoconjugates · Taipei, Taiwan',
+    title: 'Poster Presentation — Glyco26',
+    authors: [{ me: 'Hsiung, S. Y.' }],
+    url: null,
+    urlLabel: null,
+  },
+  {
+    group: 'talks',
     year: '2018',
     type: 'Invited Lecture',
     venue: 'Ohlone College · California, USA',
@@ -414,7 +488,11 @@ function renderRepoIndex(activeFilter = 'all') {
   const visible =
     activeFilter === 'all'
       ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeFilter);
+      : PROJECTS.filter((p) =>
+          Array.isArray(p.categories)
+            ? p.categories.includes(activeFilter)
+            : p.category === activeFilter
+        );
 
   repoCountEl.textContent = `${visible.length} ${visible.length === 1 ? 'repository' : 'repositories'}`;
   repoListEl.textContent = '';
@@ -563,7 +641,8 @@ function applyProjectFilter(filterKey) {
   });
 
   featuredCards.forEach((card) => {
-    const matches = filterKey === 'all' || card.dataset.category === filterKey;
+    const tokens = (card.dataset.category || '').split(/\s+/).filter(Boolean);
+    const matches = filterKey === 'all' || tokens.includes(filterKey);
     card.hidden = !matches;
   });
 
@@ -689,6 +768,99 @@ if (copySubstackBtn) {
       copySubstackBtn.textContent = 'Copy Link';
     }
   });
+}
+
+// Newsletter email signup form (supports Formspree via data-formspree-endpoint)
+const newsletterForm = document.getElementById('newsletter-form');
+const newsletterInput = document.getElementById('newsletter-email');
+const newsletterSubmit = document.getElementById('newsletter-submit');
+const newsletterSuccess = document.getElementById('newsletter-success');
+const newsletterSuccessEmail = document.getElementById('newsletter-success-email');
+const newsletterSuccessMsg = document.getElementById('newsletter-success-msg');
+const newsletterReset = document.getElementById('newsletter-reset');
+const newsletterError = document.getElementById('newsletter-error');
+
+if (newsletterForm && newsletterInput && newsletterSubmit && newsletterSuccess && newsletterError) {
+  const showError = (msg) => {
+    newsletterError.textContent = msg;
+    newsletterError.hidden = false;
+    newsletterInput.setAttribute('aria-invalid', 'true');
+  };
+
+  const clearError = () => {
+    newsletterError.textContent = '';
+    newsletterError.hidden = true;
+    newsletterInput.removeAttribute('aria-invalid');
+  };
+
+  newsletterInput.addEventListener('input', clearError);
+
+  newsletterForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = newsletterInput.value.trim();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!email || !valid) {
+      showError('Please enter a valid email address.');
+      newsletterInput.focus();
+      return;
+    }
+
+    clearError();
+    newsletterSubmit.disabled = true;
+    newsletterSubmit.textContent = 'Subscribing…';
+
+    const endpoint = (newsletterForm.getAttribute('data-formspree-endpoint') || '').trim();
+
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            email,
+            source: 'winnie-hsiung.github.io',
+          }),
+        });
+        if (!res.ok) throw new Error('Submission failed');
+
+        newsletterSuccessEmail.textContent = email;
+        newsletterSuccessMsg.textContent = 'Subscribed — thank you for joining the newsletter.';
+        newsletterForm.hidden = true;
+        newsletterSuccess.hidden = false;
+        newsletterInput.value = '';
+      } catch {
+        showError('Could not submit right now. You can also subscribe directly on Substack.');
+      } finally {
+        newsletterSubmit.disabled = false;
+        newsletterSubmit.textContent = 'Subscribe';
+      }
+      return;
+    }
+
+    window.setTimeout(() => {
+      newsletterSuccessEmail.textContent = email;
+      newsletterSuccessMsg.textContent =
+        'Email captured in preview mode. Add a Formspree endpoint to receive live signups, or follow directly on Substack.';
+      newsletterForm.hidden = true;
+      newsletterSuccess.hidden = false;
+      newsletterInput.value = '';
+      newsletterSubmit.disabled = false;
+      newsletterSubmit.textContent = 'Subscribe';
+    }, 180);
+  });
+
+  if (newsletterReset) {
+    newsletterReset.addEventListener('click', () => {
+      newsletterSuccess.hidden = true;
+      newsletterForm.hidden = false;
+      clearError();
+      newsletterInput.focus();
+    });
+  }
 }
 
 // Mobile navigation drawer

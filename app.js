@@ -23,6 +23,31 @@ const PROJECTS = [
     repoUrl: 'https://github.com/Winnie-Hsiung/Pharmacy-pill-id-game',
   },
   {
+    id: 'autoai-ml-generator',
+    name: 'AutoAI 9-Model ML Analysis Generator',
+    repoName: 'AutoAI-Machine-Learning-data-analysis-generator',
+    category: 'apps',
+    categories: ['apps', 'pipelines'],
+    categoryLabel: 'Desktop & Web App · Machine Learning',
+    language: 'Python / Streamlit',
+    year: '2026',
+    image: './images/autoai-ml-editorial.jpg',
+    imageAlt: 'Nine frosted translucent glass geometric solids paired with precision brass calipers on pale alabaster stone',
+    shortDesc:
+      'Standalone macOS/Windows desktop app and Streamlit web app that runs automated tuning and cross-validation across 9 ML classification models from Excel/CSV data.',
+    longDesc:
+      'AutoAI 9-Model Machine Learning Analysis Generator lets researchers upload an Excel (.xlsx/.xls) or .csv datasheet, automatically run hyperparameter tuning and repeated stratified cross-validation across 9 ML classification models (XGBoost, Gradient Boosting, Random Forest, LDA, Logistic Regression, Extra Trees, Decision Tree, KNN, and SVM), view model comparison and feature importance charts, and export a formatted 4-sheet .xlsx report in English or Traditional Chinese.',
+    highlights: [
+      'Automated tuning & cross-validation across 9 classifiers (XGBoost, Gradient Boosting, Random Forest, LDA, Logistic Regression, Extra Trees, Decision Tree, KNN, SVM)',
+      'Available as a live Streamlit web app and standalone macOS & Windows desktop builds',
+      'Exports formatted 4-sheet Excel (.xlsx) reports with CV accuracy, AUC, overfitting gap, and best hyperparameters',
+      'Bilingual English and Traditional Chinese (繁體中文) interface and report exports',
+    ],
+    liveUrl: 'https://autoai-ml-analysis-data-generator.streamlit.app/',
+    liveLabel: 'Launch Web App ↗',
+    repoUrl: 'https://github.com/Winnie-Hsiung/AutoAI-Machine-Learning-data-analysis-generator',
+  },
+  {
     id: 'phd-board',
     name: 'PhD & Postdoc Board',
     repoName: 'Phd-postdoc-board',
@@ -640,11 +665,18 @@ function applyProjectFilter(filterKey) {
     tab.setAttribute('aria-selected', String(active));
   });
 
+  const visibleCards = [];
   featuredCards.forEach((card) => {
     const tokens = (card.dataset.category || '').split(/\s+/).filter(Boolean);
     const matches = filterKey === 'all' || tokens.includes(filterKey);
     card.hidden = !matches;
+    card.classList.remove('is-solo');
+    if (matches) visibleCards.push(card);
   });
+
+  if (visibleCards.length === 1 && !visibleCards[0].classList.contains('is-featured')) {
+    visibleCards[0].classList.add('is-solo');
+  }
 
   renderRepoIndex(filterKey);
 }

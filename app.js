@@ -23,6 +23,32 @@ const PROJECTS = [
     repoUrl: 'https://github.com/Winnie-Hsiung/Pharmacy-pill-id-game',
   },
   {
+    id: 'plant-ms-app',
+    name: 'Plant MS/MS Metabolomics App',
+    repoName: 'Plant-MS-app',
+    category: 'apps',
+    categories: ['apps', 'pipelines'],
+    categoryLabel: 'Local Desktop App & CLI · Metabolomics',
+    language: 'Python',
+    year: '2026',
+    image: './images/plant-ms-editorial.jpg',
+    imageAlt:
+      'Pressed botanical leaf beside an amber borosilicate chromatography sample vial and a frosted teal glass prism casting a spectral calibration band on pale stone',
+    shortDesc:
+      '100% local, privacy-first desktop web app & CLI pipeline for LC-MS/MS metabolomics annotation of Thermo .raw, Waters .raw/, and .mzML data.',
+    longDesc:
+      'A 100% local, privacy-first desktop web app and headless CLI pipeline for plant LC-MS/MS metabolomics annotation. Binds strictly to 127.0.0.1 with zero cloud uploads, supporting Thermo Orbitrap/Q Exactive .raw, Waters Q-TOF .raw/ (with automatic LockMass removal), and .mzML files matched against GNPS2 (.mgf) and MassBank/MoNA (.msp) spectral libraries with interactive head-to-tail MS2 mirror plots.',
+    highlights: [
+      '100% local execution on 127.0.0.1 with zero-dependency Python 3.9+ quick start and optional matchms/matplotlib scoring & plots',
+      'Multi-vendor support for Thermo .raw (ESI+/ESI−), Waters .raw/ (auto LockMass filtering), and pre-converted .mzML files',
+      'Auto-loads GNPS2 .mgf & MassBank/MoNA .msp libraries with polarity matching, solvent blank subtraction, and feature deduplication',
+      'Interactive browser UI with head-to-tail MS2 mirror plots and one-click export of CSVs & unknowns.mgf for SIRIUS / GNPS / MetFrag',
+    ],
+    liveUrl: null,
+    liveLabel: null,
+    repoUrl: 'https://github.com/Winnie-Hsiung/Plant-MS-app',
+  },
+  {
     id: 'autoai-ml-generator',
     name: 'AutoAI 9-Model ML Analysis Generator',
     repoName: 'AutoAI-Machine-Learning-data-analysis-generator',

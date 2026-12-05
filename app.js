@@ -49,6 +49,31 @@ const PROJECTS = [
     repoUrl: 'https://github.com/Winnie-Hsiung/Plant-MS-app',
   },
   {
+    id: 'sdsgel-blot-quant',
+    name: 'SDSGel Blot Quant',
+    repoName: 'SDSGel-Blot-Quant',
+    category: 'apps',
+    categories: ['apps', 'pipelines'],
+    categoryLabel: 'Interactive Web App · Protein Quantification',
+    language: 'JavaScript',
+    year: '2026',
+    image: null,
+    imageAlt: '',
+    shortDesc:
+      'Zero-dependency, offline-capable web app for SDS-PAGE (BSA standard curve) & Western blot protein quantification with raw-pixel densitometry.',
+    longDesc:
+      'A zero-dependency, offline-capable browser studio for quantifying unknown protein concentrations from SDS-PAGE gels (using BSA or custom protein standards) and comparing them side-by-side against Western blot immunodetection signals. Performs raw-pixel densitometry with flexible background subtraction, Linear/Forced-Zero/Quadratic standard curves, 1D band profiles, saturation detection, and CSV/JSON export.',
+    highlights: [
+      'Side-by-side SDS-PAGE & Western blot workspace supporting dark-on-light (Coomassie, Silver, Ponceau) and bright-on-dark (ECL, fluorescence) images',
+      'Uniform-area band selection with ROI cloning, saturation pixel highlighting, 1D band profiles, and local perimeter background subtraction',
+      'Linear, Forced-Zero, and Quadratic BSA standard curve fitting with R², concentration (mg/mL), and optional molarity (µM) readout',
+      'Cross-panel Blot / SDS-PAGE signal ratio & normalized fold change, built-in synthetic demo mode, and one-click CSV/JSON export',
+    ],
+    liveUrl: 'https://winnie-hsiung.github.io/SDSGel-Blot-Quant/',
+    liveLabel: 'Launch Web App ↗',
+    repoUrl: 'https://github.com/Winnie-Hsiung/SDSGel-Blot-Quant',
+  },
+  {
     id: 'autoai-ml-generator',
     name: 'AutoAI 9-Model ML Analysis Generator',
     repoName: 'AutoAI-Machine-Learning-data-analysis-generator',
@@ -275,6 +300,17 @@ const PROJECTS = [
 ];
 
 const PUBLICATIONS = [
+  {
+    group: 'published',
+    year: '2026',
+    type: 'Preprint',
+    venue: 'bioRxiv · Plant Biology · DOI 10.64898/2026.12.03.771005',
+    title:
+      'Integrating Pollen Ultrastructure, Morphometric Analysis, and Machine Learning for Species-Level Classification of California Oaks',
+    authors: [{ me: 'Hsiung, S.-Y.' }],
+    url: 'https://doi.org/10.64898/2026.12.03.771005',
+    urlLabel: 'Read DOI ↗',
+  },
   {
     group: 'published',
     year: '2025',
